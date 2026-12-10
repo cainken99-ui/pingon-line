@@ -1,0 +1,1 @@
+{"dependencies":{"twilio":"^5.0.0","ws":"^8.0.0"},"description":"平安線 PingOn Line — Cantonese-first phone check-in for older adults, built on Twilio ConversationRelay.","engines":{"node":">=20"},"license":"MIT","name":"pingon-line","private":true,"scripts":{"simulate":"node src/simulator.js","start":"node src/server.js","test":"node --test"},"type":"module","version":"1.0.0"}
