@@ -1,16 +1,17 @@
 # Remaining checklist — needs account holder action
 
 Everything that can be built without accounts is done: dialogue engine,
-triage, ConversationRelay server, TwiML, simulator, 13 tests, README and
+triage, ConversationRelay server, TwiML, simulator, 14 tests, README and
 Devpost submission draft. The items below need the account holder
 (cainken99) because they involve account creation, payment methods,
 public posting, or final submission approval.
 
 ## Twilio account
-- [ ] Create/upgrade Twilio account (trial accounts do not include ConversationRelay)
-- [ ] Request the US$25 hackathon promo code before 2027-01-22 12:00 PT (first come, first served; fulfilment pauses 2026-12-23 to 2027-01-04)
+- [x] Twilio trial account created and verified (2026-12-10)
+- [ ] Upgrade Twilio account — account holder deferred the decision and declined the US$25 promo (2026-12-10); trial does not include ConversationRelay or number purchase
+- [x] US$25 promo: account holder decided not to apply (would require ID name/date of birth); do not resubmit
 - [ ] Complete ConversationRelay onboarding: Console → Voice → ConversationRelay
-- [ ] Confirm Cantonese (`zh-HK`/`yue`) ASR + TTS provider support during onboarding; set `CONVERSATION_LANGUAGE` / `CONVERSATION_VOICE` / providers in `.env` accordingly
+- [x] Cantonese config set from official docs (2026-12-12): Deepgram Nova-3 `zh-HK` ASR + Google `yue-HK-Standard-A` TTS, `dtmfDetection` on, ASR hints; 14/14 tests pass. Still confirm on first real call after upgrade
 - [ ] Buy/assign a voice-capable phone number judges can dial
 - [ ] Provide `TWILIO_AUTH_TOKEN` via secure env config on the host (never in chat or git)
 
@@ -21,12 +22,11 @@ public posting, or final submission approval.
 - [ ] Make a real test call: safe (voice + DTMF 1), callback (2), weather (3), unclear ×2
 
 ## GitHub
-- [ ] Create GitHub account if needed
-- [ ] Create public repository and push this folder (`.gitignore` already excludes `.env` and `node_modules`)
-- [ ] Confirm MIT licence is visible in the repo
+- [x] Public repository created and source pushed: https://github.com/cainken99-ui/pingon-line (MIT)
+- [ ] Push the 2026-12-12 Cantonese/DTMF config update (needs account-holder approval to publish)
 
 ## YouTube
-- [ ] Create/confirm YouTube channel
+- [x] YouTube channel already exists (@cain614)
 - [ ] Record demo video using the script in `SUBMISSION-DRAFT.md` (live call in first 20 seconds, under 3 minutes)
 - [ ] Upload as public and add the link to the Devpost submission
 

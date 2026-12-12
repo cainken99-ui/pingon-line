@@ -32,7 +32,7 @@ Twilio ASR/TTS ◄── WebSocket ──► PingOn dialogue engine (Cantonese, 
 
 ```bash
 npm install
-npm test            # 13 automated tests
+npm test            # 14 automated tests
 npm run simulate    # scripted Cantonese conversations + triage summaries
 npm start           # server on :8080 (PORT to override)
 ```
@@ -43,7 +43,7 @@ Try one scenario: `node src/simulator.js emergency`
 
 1. Copy `.env.example` to `.env` and fill in your values (never commit `.env`).
 2. Deploy behind HTTPS (ConversationRelay requires `wss://`), set `PUBLIC_BASE_URL` to the public origin.
-3. Complete ConversationRelay onboarding in the Twilio Console and confirm Cantonese (`zh-HK`/`yue`) ASR + TTS provider support; adjust `CONVERSATION_LANGUAGE`, `CONVERSATION_VOICE`, `TTS_PROVIDER`, `TRANSCRIPTION_PROVIDER` if needed.
+3. Complete ConversationRelay onboarding in the Twilio Console. Cantonese uses split settings (defaults in `src/config.js`, verified against Twilio/Deepgram docs 2026-12-12): Deepgram Nova-3 transcribes Cantonese as `zh-HK` (`TRANSCRIPTION_LANGUAGE`), Google TTS speaks it as `yue-HK` with voice `yue-HK-Standard-A` (`TTS_LANGUAGE`, `CONVERSATION_VOICE`). `dtmfDetection` is enabled explicitly — ConversationRelay defaults it to false, which would silently break the keypad fallback. Confirm all of this on the first real call.
 4. Point the number's voice webhook to `POST {PUBLIC_BASE_URL}/voice`, fallback to `/voice-fallback`, status callback to `/call-status`.
 5. Call the number and say 「我好安全」 or press 1.
 

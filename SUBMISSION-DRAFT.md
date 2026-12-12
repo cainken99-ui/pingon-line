@@ -21,11 +21,11 @@ PingOn Line is a Cantonese-first voice agent on Twilio ConversationRelay. An old
 Every call is triaged P0–P3. Emergencies are directed to 999 immediately and flagged P0 for the emergency contact. Urgent wording (a fall, feeling unwell, "我唔安全") becomes a P1 priority callback. Routine callbacks and callers the agent cannot understand twice become P2 human follow-ups. Safe check-ins are logged as P3. Family members and social workers receive a structured case summary with the full transcript, instead of a pile of missed calls.
 
 ## How we built it
-- Twilio ConversationRelay for real-time Cantonese speech recognition and text-to-speech over WebSocket (`setup`, `prompt`, `dtmf`, `interrupt` events).
+- Twilio ConversationRelay for real-time Cantonese speech over WebSocket (`setup`, `prompt`, `dtmf`, `interrupt` events), with split Cantonese settings: Deepgram Nova-3 transcribes `zh-HK`, Google TTS speaks `yue-HK` (`yue-HK-Standard-A`), ASR hints for the key phrases, and `dtmfDetection` explicitly enabled so the keypad fallback actually receives presses.
 - A deterministic Cantonese dialogue engine in Node.js — deliberately not a free-form LLM. For a vulnerable caller, every sentence the agent can say is pre-written, auditable, and safe: it cannot hallucinate medical advice, and caller speech cannot prompt-inject it. Emergency intent always outranks everything else, and negation handling means "我唔安全" can never be logged as safe.
 - Keypad (DTMF) fallback for every action, because soft or unclear voices are exactly where ASR fails.
 - Triage module producing P0–P3 case JSON, delivered to a family/social-worker webhook; Twilio webhook signatures validated with the official SDK.
-- 13 automated tests plus a local simulator that runs scripted Cantonese conversations through the exact production dialogue engine.
+- 14 automated tests plus a local simulator that runs scripted Cantonese conversations through the exact production dialogue engine.
 
 ## Challenges
 - Cantonese safety wording: distinguishing safe / not-safe / urgent / emergency in colloquial Cantonese, including negation.

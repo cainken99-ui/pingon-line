@@ -10,13 +10,19 @@ export function loadConfig(env = process.env) {
     // validate Twilio webhook signatures against the exact public URL.
     publicBaseUrl: (env.PUBLIC_BASE_URL ?? "").replace(/\/$/, ""),
     twilioAuthToken: env.TWILIO_AUTH_TOKEN ?? "",
-    // ConversationRelay voice/language. Verify Cantonese (yue/zh-HK)
-    // ASR+TTS provider support during Twilio onboarding and adjust here.
+    // Cantonese needs split STT/TTS settings (verified 2026-12-12 against
+    // Twilio + Deepgram docs): Deepgram Nova-3 transcribes Cantonese as
+    // zh-HK, while Google TTS speaks Cantonese as yue-HK
+    // (yue-HK-Standard-A/B/C/D). A single language=zh-HK with no provider
+    // would fall back to Twilio defaults (ElevenLabs TTS, English voice).
+    // Still confirm on the first real call after account upgrade.
     language: env.CONVERSATION_LANGUAGE ?? "zh-HK",
-    voice: env.CONVERSATION_VOICE ?? "",
-    ttsProvider: env.TTS_PROVIDER ?? "",
-    transcriptionProvider: env.TRANSCRIPTION_PROVIDER ?? "",
-    speechModel: env.SPEECH_MODEL ?? "",
+    transcriptionLanguage: env.TRANSCRIPTION_LANGUAGE ?? "zh-HK",
+    ttsLanguage: env.TTS_LANGUAGE ?? "yue-HK",
+    voice: env.CONVERSATION_VOICE ?? "yue-HK-Standard-A",
+    ttsProvider: env.TTS_PROVIDER ?? "Google",
+    transcriptionProvider: env.TRANSCRIPTION_PROVIDER ?? "Deepgram",
+    speechModel: env.SPEECH_MODEL ?? "nova-3-general",
     weatherText: env.WEATHER_ALERT_TEXT ?? "",
     // Optional: POST triage case JSON to a family/social-worker system.
     caseWebhookUrl: env.CASE_WEBHOOK_URL ?? "",
